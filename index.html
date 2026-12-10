@@ -5,12 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1d1d1f">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="展演練習">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>數位檢定展演練習｜德誼 內部訓練</title>
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--sub:#6e6e73;--line:#e3e3e8;--accent:#0071e3;--accent-ink:#fff;--accent-bg:#eaf3ff;--topic:#c2410c;--topic-bg:#fff1e6;--warn:#b35c00;--warnbg:#fff4e5;--ok:#1a7f37;--need:#fff7e0;--rec:#f1f6ff;--say:#fff9eb;--sayline:#ff9f0a}
@@ -63,6 +57,26 @@ p{margin:0}
 .tip{font-size:14px;color:var(--sub);margin-top:6px}
 .hint{margin:8px 2px;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14px;line-height:1.5}
 .hint b{display:block;font-size:13px;color:var(--sub);margin-bottom:2px}
+.qbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 2px;margin:8px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}
+.qbar .qtm{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.qbar.warn .qtm{color:#d9453d}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.qcard .qn{font-size:13px;font-weight:700;color:var(--accent)}
+.qcard .qt{font-size:17px;line-height:1.55;margin:6px 0 12px}
+.qa{display:flex;gap:10px}
+.qa button{flex:1;min-height:64px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:36px;line-height:1;cursor:pointer}
+.qa button.on{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.qcard .qt{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+.qcard.ok{background:rgba(46,158,91,.16);border-color:rgba(46,158,91,.45)}
+.qcard.bad{background:rgba(217,69,61,.14);border-color:rgba(217,69,61,.45)}
+.qres{display:flex;align-items:baseline;gap:10px;margin-top:4px}
+.qres span{font-size:14px;color:var(--sub)}
+.qres b{font-size:34px;font-weight:800;line-height:1}
+.qref{font-size:14px;color:var(--sub);margin-top:6px;word-break:break-all}
+.qscore{text-align:center}
+.qscore .sc{font-size:44px;font-weight:800;line-height:1.2}
+.qscore .sc small{font-size:20px;font-weight:600;color:var(--sub)}
+.qmsg{font-size:14px;color:#d9453d;margin:8px 2px;min-height:0}
 .mu{font-size:14px;color:var(--sub);margin:6px 2px 10px;padding-left:10px;border-left:3px solid var(--line)}
 /* 客人情境 */
 .lab{font-size:13px;font-weight:700;color:var(--accent);margin:12px 0 2px;letter-spacing:.04em}
@@ -915,6 +929,12 @@ const MAC_T2 = {
   {m:'pro',w:'每週剪片、旅途中匯出，Pro 的晶片與續航讓影像處理更有餘裕，相機卡直接插，專業級創作選 Mac'}]
 };
 
+// 筆試題庫（iOS Expert，是非題 O／X，共 100 題；來源：使用者提供 20261106 題庫）
+const QUIZ_IOS = [{"id": 1,"a": "O","q": "iPhone 18 Pro 系列機型共提供四種雅緻外觀選色：黑色、銀色、冰川藍色，以及全新加入的勃根地紅色。","t": "iPhone","x": ""},{"id": 2,"a": "O","q": "iPhone 18 Pro 系列機型的新一代均溫板散熱面積，達到上一代 iPhone 17 Pro 設計的三倍，持續效能最高提升 40%。","t": "iPhone","x": ""},{"id": 3,"a": "O","q": "iPhone 18 Pro 系列機型配備 Pro 融合相機系統，透過光學變焦範圍組合最高可達 8 倍光學品質變焦效果。","t": "iPhone","x": ""},{"id": 4,"a": "X","q": "iPhone 18 Pro 系列機型的 4800 萬像素融合望遠相機採用 50 至 100 公釐焦距，對應 2 倍至 4 倍光學變焦範圍。","t": "iPhone","x": ""},{"id": 5,"a": "O","q": "iPhone 18 Pro 系列機型的融合主相機提供四種可變光圈設定：ƒ/1.48、ƒ/1.8、ƒ/2.8 和 ƒ/4.0 的手動選項。","t": "iPhone","x": ""},{"id": 6,"a": "X","q": "iPhone 18 Pro 系列機型 的前置相機為 1200 萬像素 Center Stage 自拍相機。","t": "iPhone","x": ""},{"id": 7,"a": "O","q": "iPhone 18 Pro 系列機型搭載全新 A20 Pro 晶片，並配備新一代均溫板以強化散熱效能。","t": "iPhone","x": ""},{"id": 8,"a": "O","q": "iPhone 18 Pro 系列搭載的全新 C2 行動網路數據機系統，相較於上一代 C1X 耗電量降低了 15%。","t": "iPhone","x": ""},{"id": 9,"a": "X","q": "iPhone Air 史上最薄的 iPhone，採用鋁金屬邊框，機身僅有 5.6 公釐、輕僅有 165 公克。","t": "iPhone","x": ""},{"id": 10,"a": "O","q": "iPhone Air 搭載全新的 Center Stage 前置相機，使用者橫向自拍時不再需要旋轉 iPhone，直握 iPhone 就能拍攝直向或橫向的相片與影片。","t": "iPhone","x": ""},{"id": 11,"a": "O","q": "iPhone Air 採用僅限 eSIM 的設計，節省內部空間讓外形更輕薄，台灣目前販售版本為雙 eSIM。","t": "iPhone","x": ""},{"id": 12,"a": "X","q": "iPhone 17 提供薰衣草紫色、霧藍色、鼠尾草綠色、白色與黑色，並有 256GB 、 512GB 及 1TB 的儲存容量可選。","t": "iPhone","x": ""},{"id": 13,"a": "O","q": "iPhone 17 全系列手機的「混音」功能運用機器學習技術來辨識背景元素並將其與語音分離，提供使用者三種語音選項：畫面內混音、錄音室混音，以及電影級混音。","t": "iPhone","x": ""},{"id": 14,"a": "O","q": "iPhone 17 全系列手機顯示器都支援動態島，可顯示各種提示和「即時動態」，即使忙著處理其他事，也不會錯過重要消息。","t": "iPhone","x": ""},{"id": 15,"a": "X","q": "iPhone 17e 外觀採用堅固的鋁金屬邊框設計，機身正反面皆配備堅固耐用的超瓷晶盾。","t": "iPhone","x": ""},{"id": 16,"a": "O","q": "iPhone 17e 支援 MagSafe 和最高達 15W 的 Qi2 無線充電，MagSafe 充電器、支架、保護殼、卡套和相機配件皆可輕鬆磁吸至 iPhone 17e 背面。","t": "iPhone","x": ""},{"id": 17,"a": "O","q": "iOS 27 的「照片」app 新增「空間重構」功能，可讓使用者在拍攝照片之後再回頭調整照片構圖與視角。","t": "iPhone","x": ""},{"id": 18,"a": "X","q": "使用「相機控制」鍵可以選取和調整設定，像是曝光、景深、放大縮小，或者切換縮時錄影或慢動作。","t": "iPhone","x": ""},{"id": 19,"a": "O","q": "當在訊息中傳送「平安通報」，可選擇只發送「有限資料」，若不在預期時間抵達目的地，iPhone 會通知對方你的目前位置以及 iPhone 與 Apple Watch 的網路訊號和電池詳細資訊。","t": "iPhone","x": ""},{"id": 20,"a": "O","q": "「原況文字」功能可以在照片與影片中偵測到的資料，只要輕點一下就能執行操作。例如撥打電話、導航、翻譯多國外語、換算匯率等等。","t": "iPhone","x": ""},{"id": 21,"a": "O","q": "「雙向同拍」是結合了前置和後置相機的新功能，因此使用者可以同時錄製現場和自己的畫面，或者記錄自己在比賽精彩時刻的反應。","t": "iPhone","x": ""},{"id": 22,"a": "O","q": "iPhone Duo 的內螢幕與外螢幕的峰值亮度皆可達到 3000 尼特水準，即便身處陽光下仍清晰可視。","t": "iPhone","x": ""},{"id": 23,"a": "X","q": "iPhone Duo 作為首款可摺疊 iPhone 並未支援 MagSafe 無線充電，僅能透過有線方式進行充電。","t": "iPhone","x": ""},{"id": 24,"a": "O","q": "「智慧拍攝」是 iPhone Duo 相機系統獨家功能，可自動偵測每個人準備好入鏡的瞬間自動拍下照片。","t": "iPhone","x": ""},{"id": 25,"a": "X","q": "iPhone Duo 的「Duo 雙面預覽」功能透過內螢幕讓被拍攝者即時看到預覽畫面，方便調整姿勢構圖。","t": "iPhone","x": ""},{"id": 26,"a": "O","q": "iPhone Duo 的「看這裡」功能透過外螢幕上播放的趣味動畫，自然吸引孩子的目光看向鏡頭的方向。","t": "iPhone","x": ""},{"id": 27,"a": "O","q": "iOS 27 的 FaceTime 新增「雙向同拍」功能，使用 iPhone 17 或更新的機型，在通話中可同時分享前置與後置相機畫面。","t": "iPhone","x": ""},{"id": 28,"a": "O","q": "全新「Apple 參考影像」運用主相機的全新感光元件，可對相機所捕捉到的每個像素加上專屬的數位簽章。","t": "iPhone","x": ""},{"id": 29,"a": "O","q": "Apple Intelligence 的「清除」功能可以移除照片背景中不想要的物件，同時保持照片的真實感。","t": "iPhone","x": ""},{"id": 30,"a": "X","q": "Apple Intelligence 採用私密雲端運算，在 Apple 晶片上執行，可以處理更複雜的要求，同時保障隱私，目前相容的 iPhone 為 iPhone 16 及後續機種。","t": "iPhone","x": ""},{"id": 31,"a": "O","q": "iPad Air (M4) 採用 N1 無線網路晶片和 C1X 數據機系統，帶來更快速的連接能力。","t": "iPad","x": ""},{"id": 32,"a": "O","q": "iPad Air (M4) 有藍色、紫色、星光色和太空灰色可供挑選，並提供 128GB、256GB、512GB 和 1TB 等規格。","t": "iPad","x": ""},{"id": 33,"a": "O","q": "iPad Air (M4) 有 11 吋與 13 吋，並配備高解析度 Liquid Retina 顯示器，並支援原彩顯示帶來出色的觀看體驗。","t": "iPad","x": ""},{"id": 34,"a": "O","q": "iPad (A16) 支援 Apple Pencil (第一代)，若要配對 iPad 與充電必須使用 USB-C 對 Apple Pencil 轉接器。","t": "iPad","x": ""},{"id": 35,"a": "O","q": "iPad (A16) 採用 11 吋 Liquid Retina 顯示器，儲存容量有 128GB、256GB、512GB。","t": "iPad","x": "https://support.apple.com/zh-tw/guide/iphone/iphc143bb7e9/17.0/ios/17.0#iphf2ede1bda"},{"id": 36,"a": "O","q": "全新 iPad Pro (M5) 是 Apple 歷來最纖薄的產品，11 吋機型厚度僅 5.3 公釐，13 吋機型更加纖薄，達到驚人的 5.1 公釐，且這兩款機型都與先前的設計一樣堅固。","t": "iPad","x": ""},{"id": 37,"a": "O","q": "iPad mini (A20 Pro)配備 Acoustic Display 技術，透過顯示器協同發聲帶來更渾厚低音與更清晰高音效果。","t": "iPad","x": "https://support.apple.com/zh-tw/guide/watch/apd15aa7ed96/11.0/watchos/11.0"},{"id": 38,"a": "O","q": "iPad mini (A20 Pro)的 256GB 與 512GB 機型可選配奈米紋理顯示器玻璃，可減少明亮環境中的眩光。","t": "iPad","x": ""},{"id": 39,"a": "O","q": "iPad mini (A20 Pro) 具備多達 6 核心 CPU，多執行緒處理速度較上一代提升高達 60%。","t": "iPad","x": ""},{"id": 40,"a": "O","q": "iPad mini (A20 Pro) 可同時支援 Apple Pencil Pro 與 Apple Pencil (USB-C) 兩款觸控筆使用。","t": "iPad","x": ""},{"id": 41,"a": "O","q": "iPad Pro (M5) 的「原深感測」相機系統具備「人物居中」功能的超廣角 1200 萬像素相機，提升了橫向視訊會議體驗。","t": "iPad","x": ""},{"id": 42,"a": "O","q": "iPad Pro (M5) 的 Face ID 支援橫向和直向解鎖，因此無論橫放在鍵盤上還是直拿都能快速解鎖。","t": "iPad","x": ""},{"id": 43,"a": "O","q": "iPad Pro (M5) 的 USB-C 接孔支援 Thunderbolt / USB4，最高可達 40Gbps 資料傳輸速率。","t": "iPad","x": ""},{"id": 44,"a": "O","q": "iPad Pro (M5) 纖薄輕盈又好攜帶是 Apple 歷來最纖薄的產品，相同尺寸的重量也比 iPad Air (M4) 更輕。","t": "iPad","x": ""},{"id": 45,"a": "X","q": "iPadOS 27 的「捷徑」app 僅能透過使用者手動建立操作步驟，並不支援自然語言描述建立功能。","t": "iPad","x": ""},{"id": 46,"a": "X","q": "iPadOS 27 新一代 Apple Intelligence 的「清除」工具只能移除小範圍物件，無法處理複雜場景。","t": "iPad","x": ""},{"id": 47,"a": "O","q": "iPadOS 27 的「視覺智慧」在 iPad 上可透過拍攝截圖後，再用 Apple Pencil 圈出物件以探索資訊。","t": "iPad","x": "https://support.apple.com/zh-tw/guide/watch/apd29b30023c/11.0/watchos/11.0"},{"id": 48,"a": "O","q": "iPadOS 27 的 Safari 可以自動將使用者的分頁依照內容分組為主題，讓相關頁面更容易被找到。","t": "iPad","x": "https://support.apple.com/zh-tw/guide/watch/apdaf17aa5ef/11.0/watchos/11.0"},{"id": 49,"a": "O","q": "適用於 iPad Pro 的巧控鍵盤採用懸浮式設計，鍵盤為背光鍵盤，採用剪刀式結構，為打字增加手感體驗。","t": "iPad","x": ""},{"id": 50,"a": "O","q": "適用於 iPad Air 的巧控鍵盤配備 14 鍵的功能鍵列，能方便取用螢幕亮度、音量控制以及其他種種功能。","t": "iPad","x": "https://support.apple.com/zh-tw/guide/watch/apd9073c83d6/11.0/watchos/11.0"},{"id": 51,"a": "O","q": "Apple Watch SE 3 具備隨顯 Retina 顯示器，讓使用者不必抬起手腕或點按螢幕，就能方便地查看時間、瀏覽通知。","t": "Apple Watch","x": ""},{"id": 52,"a": "X","q": "Apple Watch SE 3 可在「生命徵象 」App 中查看心率、呼吸速率、手腕溫度、血氧濃度與睡眠持續時間。","t": "Apple Watch","x": ""},{"id": 53,"a": "O","q": "Apple Watch Series 12 推出全新精密陶瓷款式，共提供珍珠白色與夜藍色兩種精緻的色彩選擇。","t": "Apple Watch","x": ""},{"id": 54,"a": "X","q": "Apple Watch Series 12 和 Apple Watch Ultra 4 搭載全新的 S10 晶片與全新健康感測系統。","t": "Apple Watch","x": ""},{"id": 55,"a": "O","q": "Apple Watch Series 12 的充電速度進一步提升，充電 15 分鐘即可增加最長 12 小時的電池續航力。","t": "Apple Watch","x": ""},{"id": 56,"a": "O","q": "Apple Watch Series 12 和 Ultra 4 的全新健康感測系統，可每五秒在背景讀取一次心率數值。","t": "Apple Watch","x": ""},{"id": 57,"a": "X","q": "Apple Watch Series 12 的鋁金屬錶殼款式改採藍寶石玻璃面板，堅固程度比 Ion-X 玻璃提升 60%。","t": "Apple Watch","x": "https://www.apple.com/tw/icloud/#compare-plans"},{"id": 58,"a": "X","q": "Apple Watch Ultra 4 快速充電 15 分鐘後可提供最多 30 小時的續航力使用時間。","t": "Apple Watch","x": ""},{"id": 59,"a": "O","q": "支援睡眠呼吸中止症通知的 Apple Watch，可為未被診斷患有睡眠呼吸中止症的 18 歲或以上人士，偵測到中度至嚴重睡眠呼吸中止症的跡象。","t": "Apple Watch","x": ""},{"id": 60,"a": "O","q": "在購買新錶帶之前，需要確認錶帶適合 Apple Watch 錶殼尺寸，適用於 44 公釐、45 公釐或 46 公釐的錶帶與 49 公釐錶殼相容。","t": "Apple Watch","x": ""},{"id": 61,"a": "O","q": "watchOS 27 的「尋找」app 現已整合尋找裝置、尋找聯絡人與尋找物品三種功能於單一 app 中。","t": "Apple Watch","x": ""},{"id": 62,"a": "O","q": "Apple Watch Series 12 和 Ultra 4 均支援「音訊智慧」功能，涵蓋聲音辨識與更快速的 Shazam。","t": "Apple Watch","x": ""},{"id": 63,"a": "O","q": "Apple Watch Series 12 新增步數顯示複雜功能，可讓使用者直接在錶面上快速查看每日步數。","t": "Apple Watch","x": ""},{"id": 64,"a": "O","q": "watchOS 27 讓錢包 app 可以為會員資格或借書證等卡片，製作使用者專屬可取用的自訂票卡功能。","t": "Apple Watch","x": ""},{"id": 65,"a": "X","q": "「車禍偵測」功能是設計來偵測嚴重車禍，例如正面撞擊、側面撞擊、追撞和翻車，若偵測到嚴重車禍時，iPhone 或 Apple Watch 會發出警示聲，並顯示畫面提示 1 分鐘。","t": "Apple Watch","x": ""},{"id": 66,"a": "O","q": "「生命徵象」App 會為在睡覺時收集的每個健康指標建立正常範圍。如果多項指標落在正常範圍之外，會收到通知，並附上可能相關的因素情境，例如用藥、海拔高度變化或生病。","t": "Apple Watch","x": ""},{"id": 67,"a": "O","q": "「活動記錄」App 會顯示三個圓圈，活動、運動、站立，捲動數位錶冠還可查看每個圓圈的進度、步數總計、爬樓梯段數和動作記錄。","t": "Apple Watch","x": ""},{"id": 68,"a": "O","q": "「體能訓練」App 中，可以設定最適合自己的跑步體能訓練，例如使用「配速員」來設定跑步配速並查看自己是否超前或落後，使用「路線競速」來挑戰自己在特定路線上的最近或最佳時間。","t": "Apple Watch","x": ""},{"id": 69,"a": "O","q": "設定「醫療卡」可以在緊急情況發生時，讓急救人員在 Apple Watch 的鎖定畫面上可以看到使用者年齡、血型、醫療狀況、任何可能過敏等詳細資訊。","t": "Apple Watch","x": ""},{"id": 70,"a": "O","q": "如果你打算出售或轉贈 Apple Watch，需要取消配對你的 Apple Watch 與 iPhone，這個功能會清除內容並移除「啟用鎖定」，以防止其他人啟用。","t": "Apple Watch","x": ""},{"id": 71,"a": "O","q": "AirPods Pro 3 是首款獲得 IP57 等級的 AirPods，防汗與防潑水設計能適應激烈健身和各種天氣變化。","t": "配件產品","x": ""},{"id": 72,"a": "O","q": "AirPods Pro 3「主動式降噪」效果比 AirPods Pro 2 高出兩倍，讓使用者無論身處室內戶外，都享有更沉浸式的聆聽體驗。","t": "配件產品","x": ""},{"id": 73,"a": "O","q": "AirPods 5 的「主動式降噪」效能，比上一代 AirPods 4 主動式降噪款最高可提升達 1.5 倍。","t": "配件產品","x": ""},{"id": 74,"a": "X","q": "AirPods 5 採用全新的耳塞式入耳設計，可完全阻隔外部噪音並大幅提升整體的主動式降噪效果表現。","t": "配件產品","x": ""},{"id": 75,"a": "O","q": "配備無線充電盒版本的 AirPods 5 首度在開放式耳機外型中，加入了支援滑動調整音量的力度感測器。","t": "配件產品","x": ""},{"id": 76,"a": "X","q": "AirPods 5 的「即時翻譯」功能可以完全離線使用，無須下載任何語言包，就能順利進行跨語言交流。","t": "配件產品","x": ""},{"id": 77,"a": "O","q": "AirPods Max 2 按一下數位旋鈕可以播放、暫停音樂，或是搞定拍照、錄影，還能在通話時將自己靜音、解除靜音。","t": "配件產品","x": ""},{"id": 78,"a": "O","q": "AirPods Max 2 耳罩材質為鋁金屬，並提供五種美麗的新外觀顏色：午夜色、星光色、橙色、紫色和藍色。","t": "配件產品","x": ""},{"id": 79,"a": "O","q": "要使用 AirPods 控制按鈕來當相機遙控器時，可以設定「按一下」或「按住」耳機柄進行拍照或錄影，且必須是配備 H2 晶片的 AirPods 或 AirPods Pro，操作時 AirPods 要戴在耳朵上才能使用。","t": "配件產品","x": ""},{"id": 80,"a": "O","q": "AirPods Pro 2 和 AirPods Pro 3 提供適用於輕度至中度聽力受損的臨床等級「助聽器」功能，這項新功能運用「聽力測試」建立的個人化聽力檔案，以幫助更廣泛的人群。","t": "配件產品","x": ""},{"id": 81,"a": "X","q": "AirPods 5 搭配無線充電盒使用時，啟用主動式降噪聆聽模式的總電池續航力最長只可達 15 小時。","t": "配件產品","x": ""},{"id": 82,"a": "O","q": "全新 HomePod mini 2 共提供粉紅色、綠色、藍色、白色與午夜色五款絕美色彩供顧客挑選購買。","t": "配件產品","x": ""},{"id": 83,"a": "X","q": "HomePod mini 2 由全新的 S11 晶片驅動，具備先進的運算音訊技術，可即時分析音樂內容。","t": "配件產品","x": ""},{"id": 84,"a": "O","q": "Apple Pencil Pro 是 Apple Pencil 首度支援「尋找」功能，幫助使用者在遺失 Apple Pencil Pro 時確認其位置。","t": "配件產品","x": ""},{"id": 85,"a": "X","q": "Apple Pencil (USB-C) 可以磁力吸附在 iPad Pro 的側邊，也能使用懸浮的功能，而且輕點兩下就能轉換工具，例如從鉛筆換到橡皮擦。","t": "配件產品","x": ""},{"id": 86,"a": "X","q": "Apple Pencil (USB‑C) 只要傾斜 Apple Pencil 筆尖，就可以畫出陰影和其他效果，筆尖輕觸一下或更大力按壓，也能感受筆畫粗細的變化。","t": "配件產品","x": ""},{"id": 87,"a": "O","q": "當 AirTag 的電池電量過低時，iPhone 上會顯示通知，可自行更換 CR2032 鋰離子 3V 鈕扣電池。","t": "配件產品","x": ""},{"id": 88,"a": "O","q": "AirTag (第 2 代) 配備的揚聲器音量比上一代提升 50%，「精確尋找」範圍擴大最遠可達 1.5 倍。","t": "配件產品","x": ""},{"id": 89,"a": "O","q": "全新的 iPhone Air MagSafe 電池，具有纖薄輕盈的設計，還能讓電池續航力極大化，最長可達 40 小時影片播放時間。","t": "配件產品","x": ""},{"id": 90,"a": "O","q": "iPhone 新的配件產品斜背掛繩以 100% 再生紗繩打造，並有嵌入式軟性磁鐵搭配不鏽鋼調節扣可以輕鬆調整最佳的配掛長度，同時可安全地對齊兩側掛繩。","t": "配件產品","x": ""},{"id": 91,"a": "X","q": "Apple One 是一項按月訂閱、沒有綁約的服務，個人方案每月 NT$390，家庭方案則是每月 NT$690。","t": "生態圈與 Apple 服務","x": ""},{"id": 92,"a": "X","q": "Apple One 家庭方案，使用「家人共享」功能就能與最多達五位其他家庭成員共享所有涵蓋的 Apple 服務，包含 Apple TV+、Apple Music、Apple Arcade 以及 100GB iCloud 空間。","t": "生態圈與 Apple 服務","x": ""},{"id": 93,"a": "O","q": "「Apple Music 開唱」會顯示即時歌詞，並且隨著歌曲節奏動態顯示，還可以調整人聲功能，自行控制歌手的聲音大小。","t": "生態圈與 Apple 服務","x": ""},{"id": 94,"a": "O","q": "在 Apple Arcade 的遊戲頁面上看到了控制器圖像，就表示這款遊戲支援控制器，就可以將無線 Xbox、PlayStation 或其他藍牙遊戲控制器連接 iPhone、iPad、Apple TV、Mac 或 Apple Vision Pro 遊玩。","t": "生態圈與 Apple 服務","x": ""},{"id": 95,"a": "O","q": "tvOS 27 可以在你接到電話或 FaceTime 語音通話時，在 Apple TV 上顯示通知，然後可在已連線的 HomePod 揚聲器或 iPhone 上接聽。","t": "生態圈與 Apple 服務","x": ""},{"id": 96,"a": "O","q": "Apple TV 提供數百部獨家節目與電影，可在各種 Apple 與 Android 裝置、智慧型電視或電視棒的 Apple TV App 上串流播放。","t": "生態圈與 Apple 服務","x": ""},{"id": 97,"a": "O","q": "在「尋找」App 中可設定及使用「離身通知」，當配對的 AirPods、Apple Watch 或裝有 AirTag 的個人物品留在未知位置時，iPhone 會發出提醒。","t": "生態圈與 Apple 服務","x": "https://support.apple.com/zh-tw/guide/watch/apd3cc13d48f/watchos"},{"id": 98,"a": "O","q": "Apple TV 4K 上的 FaceTime App 能透過「接續互通相機」，順暢連接到 iPhone 或 iPad，讓音訊和視訊顯示在大螢幕。","t": "生態圈與 Apple 服務","x": "https://support.apple.com/zh-tw/118234"},{"id": 99,"a": "O","q": "開啟 iCloud 照片（圖庫），在照片 App 中就能選取照片來製作「iCloud 連結」傳給朋友，對方沒有啟用 iCloud 照片一樣能存取。","t": "生態圈與 Apple 服務","x": "https://www.apple.com/tw/shop/product/MX6X3TA/A/magsafe-充電器-1-公尺?fnode=a9ca609acd7ac67f22f06493b5e5dc8315784eff7a432a456e3a9098c5a38c9b2c1ee48bf533006e3779eaeb28489f2c8861d7eceb8a9b6e7ef2611ed9a36fdb7306883d27cae0d993d1fd493032d4a24255b2ef953ae0947367f8e78292cb2d"},{"id": 100,"a": "O","q": "在 HomePod 上進行通話或聆聽音樂或 Podcast 時，若要出門時可以將 iPhone 靠近 HomePod 頂部，點一下「傳送到 iPhone」繼續播放音訊。","t": "生態圈與 Apple 服務","x": "https://www.apple.com/tw/shop/product/MX6X3TA/A/magsafe-充電器-1-公尺?fnode=a9ca609acd7ac67f22f06493b5e5dc8315784eff7a432a456e3a9098c5a38c9b2c1ee48bf533006e3779eaeb28489f2c8861d7eceb8a9b6e7ef2611ed9a36fdb7306883d27cae0d993d1fd493032d4a24255b2ef953ae0947367f8e78292cb2d"}];
+
+// 筆試題庫（Mac Specialist，是非題 O／X，共 100 題；來源：使用者提供 20261106 題庫）
+const QUIZ_MAC = [{"id": 1,"a": "O","q": "對於重視隱私的用戶，MacBook Neo 512GB 機型標配 Touch ID 巧控鍵盤，輕觸即可安全解鎖或使用 Apple Pay 購物。","t": "硬體","x": ""},{"id": 2,"a": "O","q": "用戶在安靜的圖書館使用 MacBook Neo 撰寫報告時，其無風扇設計能確保電腦在運作時全程安靜無聲，不干擾他人。","t": "硬體","x": ""},{"id": 3,"a": "X","q": "當用戶需要在大螢幕展示成果時，MacBook Neo 的 USB-C 埠可輕鬆連接兩部外接顯示器，擴展作業空間以提升效率。","t": "硬體","x": ""},{"id": 4,"a": "O","q": "MacBook Neo 外殼顏色延伸至鍵盤區，提供銀色、胭粉色、青橘黃色與靛青色，讓追求個人風格的用戶能展現獨特美感。","t": "硬體","x": ""},{"id": 5,"a": "X","q": "預算有限的客戶使用搭載的 A19 Pro 晶片 MacBook Neo ，不論是網頁瀏覽與多工處理皆能保持飛快且反應靈敏。","t": "硬體","x": ""},{"id": 6,"a": "O","q": "學生使用 MacBook Neo 的好處除了價格之外，其 1.23 公斤輕巧設計與長達 16 小時續航，能支持一整天學習而不必攜帶充電器。","t": "硬體","x": ""},{"id": 7,"a": "X","q": "MacBook Neo 沒有 3.5 公釐耳機插孔，使用者可使用 AirPods 或其他藍牙耳機，若需連接有線耳機聆聽需額外使用轉接器。","t": "硬體","x": ""},{"id": 8,"a": "O","q": "搭載 M5 晶片的 MacBook Air 配備兩個 Thunderbolt 4 連接埠，可連接各式配件，並支援最多兩部外接顯示器，十分適合需要擴展工作空間的專業人士與學生。","t": "硬體","x": ""},{"id": 9,"a": "O","q": "搭載 M5 晶片的 MacBook Air 採用纖薄、輕巧且完全靜音的無風扇設計，並提供四款絕美選色：天藍色、午夜色、星光色和銀色。","t": "硬體","x": ""},{"id": 10,"a": "X","q": "搭載 M6 的 14 吋 MacBook Pro 充電使用 60W 以下的電源轉接器即可享有最快速的快速充電能力。","t": "硬體","x": ""},{"id": 11,"a": "O","q": "MacBook Pro 的 Liquid Retina XDR 顯示器 SDR 室外最高亮度可達 1000 尼特，最低亮度可達 1 尼特。","t": "硬體","x": ""},{"id": 12,"a": "O","q": "搭載 M6 的 14 吋 MacBook Pro 標準配備 16GB 統一記憶體，最高可選配至 32GB 的統一記憶體。","t": "硬體","x": ""},{"id": 13,"a": "O","q": "搭載 M6 的 14 吋 MacBook Pro 儲存空間提供 1TB、2TB 與 4TB 三種 SSD 固態硬碟容量選項。","t": "硬體","x": ""},{"id": 14,"a": "O","q": "搭載 M6 的 14 吋 MacBook Pro 支援 Wi-Fi 7 和藍牙 6，超高速儲存裝置則讓大型檔案處理、專案輸出，以及高負載 AI 工作流程都能迅速完成。","t": "硬體","x": ""},{"id": 15,"a": "O","q": "搭載 M6 的 iMac 入門機型配備 10 核心 CPU 與 10 核心 GPU 的基本晶片配置版本。","t": "硬體","x": ""},{"id": 16,"a": "X","q": "全新 iMac 僅配備雙揚聲器的音響系統，可支援空間音訊播放，但並未配備振動抑制低音喇叭的任何設計。","t": "硬體","x": ""},{"id": 17,"a": "O","q": "全新 iMac 搭配的鍵盤、滑鼠與觸控式軌跡板皆具備 USB-C 埠，可用同一條連接線為各款裝置充電。","t": "硬體","x": ""},{"id": 18,"a": "O","q": "全新 iMac 共提供藍色、綠色、粉紅色、黃色、紫色、橙色與銀色七款鮮明亮眼色彩，供顧客自由挑選購買。","t": "硬體","x": ""},{"id": 19,"a": "O","q": "搭載 M5 Ultra 的 Mac Studio 最多可支援連接八部外接顯示器，提供寬廣的多工操作空間。","t": "硬體","x": ""},{"id": 20,"a": "O","q": "搭載 M5 Max 的 Mac Studio 配備 18 核心 CPU，GPU 核心數最高可選配 40 核心配置。","t": "硬體","x": ""},{"id": 21,"a": "X","q": "新款 Mac Studio 的 Thunderbolt 連接埠為 Thunderbolt 4 規格，速度最快可達 40Gb/s。","t": "硬體","x": ""},{"id": 22,"a": "O","q": "搭載 M5 Pro 的 Mac mini 儲存空間最高可選配至 8TB SSD 的大容量規格供使用者選擇使用。","t": "硬體","x": ""},{"id": 23,"a": "O","q": "搭載 M5 Pro 的 Mac mini 配備三個 Thunderbolt 5 連接埠，資料傳輸速度最快可達 120Gb/s。","t": "硬體","x": ""},{"id": 24,"a": "O","q": "搭載 M6 的 Mac mini 配備 12 核心 CPU 與 12 核心 GPU，並具備雙 16 核心神經網路引擎。","t": "硬體","x": ""},{"id": 25,"a": "O","q": "M6 的統一記憶體頻寬最高可達 170GB/s，較 M5 提升 10%，並可達 M1 的 2.5 倍。","t": "硬體","x": ""},{"id": 26,"a": "O","q": "M6 是 Apple 首款採用 2 奈米製程的頂尖晶片，全面提升各個運算單元，在各方面均帶來效能升級。","t": "硬體","x": ""},{"id": 27,"a": "O","q": "MacBook Pro (配備PROLED XDR 顯示器) 採用業界領先的串聯式 OLED 面板，具備最高可達 2000 尼特 HDR 與 SDR 峰值亮度、10,000,000:1 對比度，以及同時涵蓋 P3 與 Adobe RGB 的更寬廣色域。","t": "硬體","x": ""},{"id": 28,"a": "X","q": "MacBook Pro (配備PROLED XDR 顯示器) 有四個 Thunderbolt 5 (USB-C) 埠，可同時支援充電、DisplayPort 與 Genlock。","t": "硬體","x": ""},{"id": 29,"a": "O","q": "MacBook Pro (配備PROLED XDR 顯示器) 觸控操作手勢可以直接在螢幕上自然地滑動網頁、以雙指捏合縮放照片、將投影片從一份簡報拖放至另一份簡報，也能點兩下視窗讓其填滿螢幕。","t": "硬體","x": ""},{"id": 30,"a": "X","q": "MacBook Pro (配備PROLED XDR 顯示器) 現在可以將整個顯示器當作畫布，不再受限於觸控式軌跡板的繪圖範圍，並且支援 Apple Pencil。","t": "硬體","x": ""},{"id": 31,"a": "O","q": "密碼 App 可以管理你在不同網站的登入密碼、通行密鑰，並提醒是否有洩漏風險，也會記錄你曾經連線的 Wi-Fi 名稱與密碼。","t": "軟體","x": ""},{"id": 32,"a": "X","q": "macOS Sequoia 以上版本的郵件和 iMessage 都可以設定稍後傳送，但無法指定 24 小時後的時間發送。","t": "軟體","x": ""},{"id": 33,"a": "O","q": "macOS Sequoia 或以上版本可以使用數學備忘錄功能，在備忘錄中輸入數字和算式並在結尾輸入「＝」就會立即解答，還可以輸入變數來執行複雜的計算或做圖。","t": "軟體","x": ""},{"id": 34,"a": "O","q": "配備 M1 或後續晶片的 Mac，升級到 macOS Sequoia 15.1 之後都能在「照片」中使用「清除」功能。","t": "軟體","x": ""},{"id": 35,"a": "O","q": "當你想要簡單快速的裁切一段短片，無需打開 QuickTime Player 或 iMovie，「快速查看」就能直接幫你完成。","t": "軟體","x": ""},{"id": 36,"a": "O","q": "Numbers 試算表具有過濾、排序與樞紐分析表的功能，也能使用函數公式來輔助資料計算和分析，完成的檔案也能輸出成 Excel 格式。","t": "軟體","x": ""},{"id": 37,"a": "O","q": "Keynote 支援 HDR 媒體格式，當你將 HDR 影像和影片加入幻燈片並播放時，這些內容在支援的裝置上就能以 HDR 格式呈現。","t": "軟體","x": ""},{"id": 38,"a": "O","q": "Keynote 支援多方發表人簡報播放，只要邀請團隊成員合作簡報，就能在視訊會議中由不同發表人各自控制播放，讓會議進行更便利。","t": "軟體","x": ""},{"id": 39,"a": "X","q": "從 Numbers 製作的表格與圖表，只能在 Numbers 裡頭使用，由於格式限制問題，無法貼到 Pages 或 Keynote 裡頭繼續使用。","t": "軟體","x": ""},{"id": 40,"a": "O","q": "Keynote 全新的 AI 功能可以依據投影片內容脈絡，自動產生發表人備註。","t": "軟體","x": ""},{"id": 41,"a": "O","q": "使用 Keynote 製作簡報時，加入越多高畫質照片與影片會讓簡報檔案越龐大，可以利用「減少檔案大小」功能，讓檔案分享更便利。","t": "軟體","x": ""},{"id": 42,"a": "O","q": "Mac 除了本身內建多種功能強大的生產力軟體之外，也能下載其他專業軟體像是 Logic Pro、MainStage 進行音樂製作，或是 Final Cut Pro、Motion、Compressor 來進行影像編輯與 3D 特效創作。","t": "軟體","x": ""},{"id": 43,"a": "O","q": "Keynote、 Pages、Numbers 都有內建 Apple Intelligence 的影像樂園，可以直接插入影像樂園生成的圖片，不需要離開 App 就能使用。","t": "軟體","x": ""},{"id": 44,"a": "O","q": "Keynote、 Pages、Numbers 都有內建非常精美又多元的主題與樣板，使用者可以找到最適合的來進行編輯與修改。","t": "軟體","x": ""},{"id": 45,"a": "X","q": "Keynote 製作的幻燈片大小比例有 16:9 和 4:3，符合大部分市面上投影機或螢幕的需求，除了這個尺寸之外無法自行調整比例與尺寸。","t": "軟體","x": ""},{"id": 46,"a": "X","q": "書寫工具可以協助改寫你的文字，預設有三種模式，平易近人、專業和簡潔，若要改寫成其他語氣或形式必須透過第三方工具才能完成。","t": "軟體","x": ""},{"id": 47,"a": "O","q": "使用 Safari 瀏覽網頁時，若網頁可被翻譯成其中一個使用者偏好的語言，在網址列會顯示翻譯按鈕，點選可以讓 Safari 翻譯網頁。","t": "軟體","x": ""},{"id": 48,"a": "O","q": "在 Mac 上，按一下 Shift + Command + 5 可以來打開「截圖」和顯示工具，截圖會儲存為 .png 檔案，螢幕錄影項目會儲存為 .mov 檔案。","t": "軟體","x": ""},{"id": 49,"a": "O","q": "Mac 的桌面按一下桌面，然後選擇「顯示方式」>「使用堆疊」或按住 Control 鍵並按一下桌面，然後選擇「使用堆疊」就可以整齊地整理分組桌面上的檔案。","t": "軟體","x": ""},{"id": 50,"a": "O","q": "在 Mac 可以直接在「快速查看」視窗中旋轉照片、裁切音訊和影片剪輯片段以及使用「標示」。","t": "軟體","x": ""},{"id": 51,"a": "O","q": "拖移視窗時按住 Option 鍵，就能預覽所有並排位置，或是長按視窗左上角的綠色按鈕以及選單列，則能讓你快速選擇並排位置選項。","t": "基礎操作","x": ""},{"id": 52,"a": "O","q": "選擇檔案或檔案夾並按住 Option 鍵會顯示路徑列，可以查看檔案或檔案夾的位置，點選路徑中的其他位址也能立即前往。","t": "基礎操作","x": ""},{"id": 53,"a": "O","q": "保護 Mac 免受惡意軟體的危害，使用者可以在隱私權與安全性設定只能從 App Store 或從 App Store 和已識別的開發者下載安裝應用程式。","t": "基礎操作","x": ""},{"id": 54,"a": "O","q": "升級到 macOS 26 Tahoe 之後的 Spotlight 可以用來搜尋文件檔案、應用程式、捷徑動作和剪貼簿上的文字或檔案。","t": "基礎操作","x": ""},{"id": 55,"a": "O","q": "升級到 macOS Sequoia 或以上版本，使用 FaceTime 或第三方視訊軟體時，可以透過「音訊和影片控制項目」來變更背景，除了系統內建的圖片之外也可以選擇自己的相片。","t": "基礎操作","x": ""},{"id": 56,"a": "O","q": "Mac 上設定印表機相當輕鬆，多數情況下當你加入有支援 AirPrint 的印表機時，macOS 會自動連接印表機，或自動下載印表機需要的驅動程式。","t": "基礎操作","x": ""},{"id": 57,"a": "O","q": "螢幕快照 Command + Shift + 3 可以快速擷取桌面，Command + Shift + 4 可以自行選擇要擷取的範圍，Command + Shift + 5 可以選擇要擷取的視窗畫面，也可以點按「選項」設定更多細節。","t": "基礎操作","x": ""},{"id": 58,"a": "O","q": "升級到 macOS 26 Tahoe 之後，你可以把檔案夾加入 Dock，並且設定排序、顯示以及檢視內容方式。","t": "基礎操作","x": ""},{"id": 59,"a": "O","q": "macOS 26 Tahoe 有更強的 Spotlight 功能，你可以在設定中的 Spotlight > 來自系統的結果 > 文件 > 隱藏的檔案類型，加入不希望被搜尋檔案資料。","t": "基礎操作","x": ""},{"id": 60,"a": "O","q": "依據瀏覽需要，Command + 1 或 Command + 2 （+ 3 / + 4）快速鍵可以切換瀏覽模式，例如在 Finder 就是切換「圖像、列表、直欄、圖庫」，地圖、行事曆、Safari 等 app 也適用。","t": "基礎操作","x": ""},{"id": 61,"a": "O","q": "macOS 27 的 Liquid Glass 新增外觀調整滑桿，可讓使用者從超透明到不透明之間自由調整。","t": "基礎操作","x": ""},{"id": 62,"a": "X","q": "macOS 27 的 Safari「通知我」功能需要使用者主動定期檢查，才能得知網頁內容的最新變動情形。","t": "基礎操作","x": ""},{"id": 63,"a": "O","q": "macOS 27 的「照片」app 新增「空間重構」、「延伸」與升級後的「清除」等智慧照片編輯工具。","t": "基礎操作","x": ""},{"id": 64,"a": "X","q": "macOS 27 的「捷徑」app 僅能透過使用者手動建立操作步驟，並不支援自然語言描述建立捷徑功能。","t": "基礎操作","x": ""},{"id": 65,"a": "O","q": "macOS 27 新增全新的「詢問可否瀏覽」功能，孩子必須要先獲得家長的同意，才能瀏覽新的網站內容。","t": "基礎操作","x": ""},{"id": 66,"a": "X","q": "在 Mac 上使用第三方藍牙鍵盤、滑鼠或觸控板時，只要使用 USB-C 連接線將 Mac 與設備連線即可自動完成配對。","t": "基礎操作","x": ""},{"id": 67,"a": "O","q": "配備 M 系列晶片的 Mac 皆可以使用清除輔助程式來重置 Mac，操作方式為系統設定 > 一般 > 移轉或重置 > 清除所有內容和設定。","t": "基礎操作","x": ""},{"id": 68,"a": "O","q": "升級到 macOS Monterey 12 以上，配備 T2 安全晶片的 intel 架構的 Mac 可以使用清除輔助程式來重置 Mac，操作方式與 搭載 M 系列晶片的 Mac 相同。","t": "基礎操作","x": ""},{"id": 69,"a": "O","q": "Mac 內建復原系統「 macOS 復原」，在配備 M 系列晶片的 Mac 操作方式為，先將 Mac 關機，按住電源按鈕直到畫面出現系統卷宗和選項按鈕，選取「選項」，按一下「繼續」依照指示操作。","t": "基礎操作","x": ""},{"id": 70,"a": "O","q": "當使用 Mac 時有任何問題都可以查閱「 Mac 使用手冊」，點選 Finder > 輔助說明 > Mac 使用手冊，即可查閱，也可以使用 Spotlight 搜尋網路資訊。","t": "基礎操作","x": ""},{"id": 71,"a": "O","q": "FaceTime 接力功能可以在 iPhone、iPad、Mac 之間順暢切換，讓聯繫不中斷。","t": "生態圈應用","x": ""},{"id": 72,"a": "O","q": "安裝 watchOS 6 以上的 Apple Watch 與 Mac 使用相同 Apple ID，並開啟雙重認證，即可在 Mac 上「自動解鎖」和「使用 Apple Watch 進行核准」。","t": "生態圈應用","x": ""},{"id": 73,"a": "X","q": "只有使用相同 Apple ID 的 iPhone 或 iPad，且必需使用相同 WiFi 網路才可以使用 AirPlay to Mac 的功能。","t": "生態圈應用","x": ""},{"id": 74,"a": "O","q": "透過「通用控制」，可以在最多三部裝置上使用一組鍵盤和滑鼠或觸控式軌跡版，也可以在裝置之間拖移檔案。","t": "生態圈應用","x": ""},{"id": 75,"a": "X","q": "「通用剪貼板」可以在一部 Apple 裝置上拷貝文字、影像、照片和影片，然後在另一部 Apple 裝置上貼上內容，這個功能僅限於在 Mac 與 iPad，iPhone 並不支援。","t": "生態圈應用","x": ""},{"id": 76,"a": "O","q": "開啟 iCloud 雲碟的「桌面與文件檔案夾」功能，從 iPhone 的「檔案」App 就能讀取儲存在公司 Mac 桌面上的所有檔案。","t": "生態圈應用","x": ""},{"id": 77,"a": "O","q": "使用者可以將桌面和文件檔案夾自動儲存在「iCloud 雲碟」，這樣就可以在所有登入 Apple ID 的電腦、iOS 和 iPadOS 裝置上使用。","t": "生態圈應用","x": ""},{"id": 78,"a": "O","q": "欲使用接續互通相機功能必須同時開啟 Wi-Fi 與藍牙，且 iOS 裝置軟體必須是 iOS 12 或以上版本，Mac 必須為 macOS Mojave 或以上版本。","t": "生態圈應用","x": ""},{"id": 79,"a": "O","q": "當使用者的 Mac 和裝置位於附近時，Mac 會使用 iPhone 或 iPad（行動網路機型）的個人熱點來連接網際網路。","t": "生態圈應用","x": ""},{"id": 80,"a": "O","q": "「並行」功能可讓 iPad 做為 Mac 的第二部顯示器，擴展工作空間，讓使用者在 Mac 上也可以使用 Apple Pencil 發揮創意。","t": "生態圈應用","x": ""},{"id": 81,"a": "O","q": "「接續互通標示」功能可讓使用者在 iPad 上使用 Apple Pencil，或在 iPhone 上動動手指，就能完成簽署文件、標示重點等等。","t": "生態圈應用","x": ""},{"id": 82,"a": "O","q": "透過「接續互通相機」功能，不用花費額外傳輸的時間，就能操作 iPhone、iPad 進行拍照、掃描文件與塗鴉，並將檔案存在 Mac 上。","t": "生態圈應用","x": ""},{"id": 83,"a": "O","q": "使用 iPhone 鏡像輸出功能時，Mac 與 iPhone 必須登入相同 Apple ID 且使用雙重認證，兩台設備必須在附近並開啟藍牙和 Wi-Fi。","t": "生態圈應用","x": ""},{"id": 84,"a": "O","q": "macOS 27 使用「iPhone 鏡像輸出」可以拖移視窗的角落來調整大小，也可以按下 Command + 加號（+）、Command + 減號（–）或 Command + 0 來切換大小。","t": "生態圈應用","x": ""},{"id": 85,"a": "O","q": "升級 iPadOS 27 及 macOS 27 「並行」支援手指觸控，可在 iPad 螢幕上直接以手指點擊、滑動來操作 Mac 的視窗，同時也保有 Apple Pencil 的精準點按與繪圖支援。","t": "生態圈應用","x": ""},{"id": 86,"a": "O","q": "使用 iPhone 鏡像輸出功能時，可以透過 Mac 上的觸控板、鍵盤或滑鼠來控制 iPhone 上的 App，同時 iPhone 會保持鎖定狀態。","t": "生態圈應用","x": ""},{"id": 87,"a": "X","q": "通用控制可以控制最多兩部附近的 Mac 或 iPad 裝置，但必須使用 Mac 的鍵盤、滑鼠或觸控式軌跡板操作，無法使用 iPad 的巧控鍵盤。","t": "生態圈應用","x": ""},{"id": 88,"a": "O","q": "Apple Watch Series 9、Apple Watch Ultra 2 或後續機型設定為 Keynote 遙控器時，只要將食指和拇指連續點兩下即可開始播放幻燈片秀或前進到下一張幻燈片或下一個構件。","t": "生態圈應用","x": ""},{"id": 89,"a": "O","q": "使用通用控制控制其他設備時，可以從顯示器設定 > 排列，來調整其他設備的相對位置，讓操作更直覺。","t": "生態圈應用","x": ""},{"id": 90,"a": "O","q": "在可執行「iPhone 鏡像輸出」功能的 Mac 選單列上，可以顯示來自 iPhone 的「即時動態」，當點按任一則動態，就會在「iPhone 鏡像輸出」中打開相應的 App，讓使用者進行操作。","t": "生態圈應用","x": ""},{"id": 91,"a": "O","q": "Apple 創作坊是一項包含 Keynote、Pages、Numbers 以及無邊記的付費訂閱方案，訂閱費用為每月 NT$390 或每年 NT$3,900。","t": "Apple 服務","x": ""},{"id": 92,"a": "X","q": "Keynote、Pages 與 Numbers 現在已不再提供免費下載，必須訂閱 Apple 創作坊方案才能使用。","t": "Apple 服務","x": ""},{"id": 93,"a": "O","q": "訂閱 Apple 創作坊的用戶，可使用 Final Cut Pro、Motion 和 Compressor 製作影片，在 Logic Pro 和 MainStage 中創作音樂，還能用 Pixelmator Pro 編輯照片或圖形。","t": "Apple 服務","x": ""},{"id": 94,"a": "X","q": "Apple Music 的「保真壓縮音訊」主要目的是節省行動數據用量，若要聆聽保真壓縮音訊可以在「設定」>「音樂」>「音訊品質」中開啟。","t": "Apple 服務","x": ""},{"id": 95,"a": "O","q": "Apple Music 的家庭方案成員皆擁有各自獨立的音樂資料庫與個人化推薦，可以分別建立自己的播放清單。","t": "Apple 服務","x": ""},{"id": 96,"a": "O","q": "Apple Arcade 的遊戲進度會自動透過 iCloud 在不同裝置之間同步，不管使用什麼 Apple 裝置都可以繼續暢玩。","t": "Apple 服務","x": ""},{"id": 97,"a": "O","q": "「iCloud 鑰匙圈」會在使用者核准的任何裝置上自動填寫帳密資訊，例如 Safari 和 App 使用者名稱、Wi-Fi 密碼等。","t": "Apple 服務","x": ""},{"id": 98,"a": "X","q": "Apple TV 串流服務在台灣的每月訂閱價格為 NT$250，若要增加觀看者必須額外增加費用，並且限定同住者才能觀看。","t": "Apple 服務","x": ""},{"id": 99,"a": "X","q": "iCloud+ 包含額外 iCloud 儲存空間，目前只有 2TB 及以上的 iCloud+ 方案可以透過「家人共享」與家庭成員共用儲存空間。","t": "Apple 服務","x": ""},{"id": 100,"a": "O","q": "訂閱 iCloud+ 之後會有「Apple 活動邀約」、「iCloud 私密轉送」、「隱藏我的電子郵件」、「HomeKit 安全錄影」等實用功能。","t": "Apple 服務","x": ""}];
+
 </script>
 <script>
 (function(){
@@ -1188,9 +1208,10 @@ function cardHtml(c){
 
 // ---------- 畫面 ----------
 function home(){
- $('#main').innerHTML='<div class="home stack"><h1>數位檢定展演練習</h1><p class="sub">FY26 iOS Expert／Mac Specialist。先選檢定類別，再選「自動抽題」或「指定練習」（自己選機型、題型與客人，也能依功能找客人）。</p>'+
+ $('#main').innerHTML='<div class="home stack"><h1>數位檢定練習</h1><p class="sub">FY26 iOS Expert／Mac Specialist。展演練習：先選檢定類別，再選「自動抽題」或「指定練習」（自己選機型、題型與客人，也能依功能找客人）。筆試練習：從題庫隨機抽 20 題，限時 15 分鐘。</p>'+lab('展演練習')+
  '<button class="btn big" data-act="start" data-v="ios">iOS Expert<small>iPhone 展演＋iPad 展演</small></button>'+
  '<button class="btn big" data-act="start" data-v="mac">Mac Specialist<small>硬體＋軟體同一頁、同一位客人</small></button>'+
+ lab('筆試練習')+'<button class="btn big" data-act="qsel">筆試練習<small>是非題，隨機抽 '+QN+' 題，限時 15 分鐘，交卷看分數</small></button>'+
  '<div class="note"><b>怎麼練：</b>看到客人與情境後先自己想需求，再自己按「看客人需求」「看推薦展演」。推薦內容是預先備好的題庫，操作路徑請以現場機型實際介面為準；標示「路徑上機確認」的務必先練過。</div></div>';
 }
 // ---------- 選擇方式／指定練習／依功能找客人 ----------
@@ -1269,6 +1290,101 @@ function fnScreen(){
  $('#main').innerHTML=h;
 }
 
+// ---------- 筆試 ----------
+function qselScreen(){
+ $('#main').innerHTML='<div class="home stack"><div class="top"><button class="btn sec back" data-act="home">← 首頁</button><h2>筆試練習</h2></div>'+
+ '<div class="note">是非題，從題庫隨機抽 '+QN+' 題，限時 15 分鐘。請選檢定類別。</div>'+
+ '<button class="btn big" data-act="quiz" data-v="ios">iOS Expert<small>題庫 '+QUIZ_IOS.length+' 題</small></button>'+
+ '<button class="btn big" data-act="quiz" data-v="mac">Mac Specialist<small>題庫 '+QUIZ_MAC.length+' 題</small></button></div>';
+ window.scrollTo(0,0);
+}
+var SEGW=(typeof Intl!=='undefined'&&Intl.Segmenter)?new Intl.Segmenter('zh-Hant',{granularity:'word'}):null;
+// 題目斷行：瀏覽器的斷詞常把中文詞拆成單字（如「連接｜埠」），所以只在「安全」的位置允許換行：
+// 中文詞（2 字以上）之間、英文單字之間、的／了等詞尾之後、與／和／在等連接詞之前；
+// 單字內容字（埠、盾、噪…）一律黏回前後的詞；標點不落行首；英文產品名稱（Apple Watch、MacBook Pro）與「數字＋單位」不拆開。
+var W_SUF='的了著過者性化式型度上下中款種部位個項條張倍代級吋',W_PRE='最更較很再又也都皆仍已將把被讓為於從到至由對向在與和或及並而且若但不未無可能會就才只僅還其這每各';
+var W_NAME=/^([A-Z]|\d|[a-z]+[A-Z])/,W_NUM=/^[\d.,]+$/;
+function wcls(t){
+ if(/^\s+$/.test(t))return 'sp';
+ if(/^[一-鿿]$/.test(t))return W_SUF.indexOf(t)>-1?'ssuf':W_PRE.indexOf(t)>-1?'spre':'sc';
+ if(/^[一-鿿]{2,}$/.test(t))return 'm';
+ if(/^[，。、；：！？）」』】》,.;:!?)]$/.test(t))return 'pc';
+ if(/^[（「『【《(]$/.test(t))return 'po';
+ return 'l';
+}
+function wrapWords(t){
+ if(!SEGW)return esc(t);
+ var tk=Array.from(SEGW.segment(t)).map(function(x){return x.segment}),c=tk.map(wcls),out='';
+ for(var i=0;i<tk.length;i++){
+  if(c[i]==='sp'){
+   var pv=tk[i-1],nx=tk[i+1],keep=pv!==undefined&&nx!==undefined&&((W_NUM.test(pv))||(c[i-1]==='l'&&c[i+1]==='l'&&W_NAME.test(pv)&&W_NAME.test(nx))||c[i+1]==='ssuf');
+   out+=keep?'&nbsp;':' ';continue;
+  }
+  out+=esc(tk[i]);
+  if(i+1<tk.length&&c[i+1]!=='sp'){
+   var ok=(c[i+1]==='m'||c[i+1]==='l'||c[i+1]==='spre'||c[i+1]==='po')&&(c[i]==='m'||c[i]==='l'||c[i]==='ssuf'||c[i]==='pc')&&!(c[i]==='l'&&c[i+1]==='l')&&!(W_NUM.test(tk[i])&&c[i+1]==='m');
+   if(ok)out+='<wbr>';
+  }
+ }
+ return out;
+}
+function qph(t){return wrapWords(t)}
+var QUIZ={ios:{name:'iOS Expert',bank:QUIZ_IOS},mac:{name:'Mac Specialist',bank:QUIZ_MAC}};
+var QN=20,QSEC=900,qTimer=null;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function quizStop(){if(qTimer){clearInterval(qTimer);qTimer=null}state.quiz=null}
+function quizStart(kind){
+ if(qTimer){clearInterval(qTimer);qTimer=null}
+ var items=shuffle(QUIZ[kind].bank).slice(0,QN).map(function(x){return {id:x.id,q:x.q,a:x.a,t:x.t,x:x.x,ans:null}});
+ state.quiz={kind:kind,items:items,end:Date.now()+QSEC*1000,done:false,arm:false,leave:false,filter:'all',used:0,timeout:false};
+ state.view='quiz';state.cards=[];render();window.scrollTo(0,0);
+ qTimer=setInterval(quizTick,500);
+}
+function quizTick(){
+ var z=state.quiz;if(!z||z.done){if(qTimer){clearInterval(qTimer);qTimer=null}return}
+ var rem=Math.max(0,Math.ceil((z.end-Date.now())/1000));
+ var el=document.getElementById('qt');if(el){el.textContent=fmt(rem);el.closest('.qbar').className='qbar'+(rem<=60?' warn':'')}
+ if(rem<=0)quizSubmit(true);
+}
+function quizAnswered(z){return z.items.filter(function(x){return x.ans}).length}
+function quizSubmit(auto){
+ var z=state.quiz;if(!z||z.done)return;
+ z.done=true;z.timeout=!!auto;z.used=Math.min(QSEC,Math.round((Date.now()-(z.end-QSEC*1000))/1000));
+ if(qTimer){clearInterval(qTimer);qTimer=null}
+ render();window.scrollTo(0,0);
+}
+function quizTop(z,back){return '<div class="top"><button class="btn sec back" data-act="'+back+'">'+(back==='qleave'?'← 離開':'← 返回')+'</button><h2>'+QUIZ[z.kind].name+' 筆試</h2></div>'}
+function quizScreen(){
+ var z=state.quiz;if(z.done){quizResult();return}
+ var h=quizTop(z,'qleave');
+ h+='<div class="note">是非題：敘述正確選 O、錯誤選 X。限時 15 分鐘，時間到會自動交卷；未作答以答錯計。</div>';
+ h+='<div class="qbar"><span class="qtm" id="qt">'+fmt(Math.max(0,Math.ceil((z.end-Date.now())/1000)))+'</span><span id="qc">已作答 '+quizAnswered(z)+' / '+z.items.length+'</span></div>';
+ z.items.forEach(function(x,i){
+  h+='<div class="qcard" data-i="'+i+'"><div class="qn">第 '+(i+1)+' 題</div><div class="qt">'+qph(x.q)+'</div><div class="qa">'+
+   ['O','X'].map(function(v){return '<button data-act="qans" data-v="'+i+'|'+v+'" class="'+(x.ans===v?'on':'')+'" aria-label="'+(v==='O'?'正確':'錯誤')+'">'+v+'</button>'}).join('')+'</div></div>';
+ });
+ h+='<div class="qmsg" id="qsub"></div><button class="btn big" data-act="qsubmit">交卷</button>';
+ $('#main').innerHTML=h;
+}
+function quizResult(){
+ var z=state.quiz,n=z.items.length;
+ var ok=z.items.filter(function(x){return x.ans===x.a}).length,un=z.items.filter(function(x){return !x.ans}).length;
+ var h=quizTop(z,'qsel');
+ h+='<div class="card qscore stack"><div class="sc"><b>'+ok+'</b> <small>/ '+n+' 分</small></div>'+
+  '<div class="sub">答對 '+ok+' 題・答錯 '+(n-ok-un)+' 題・未作答 '+un+' 題</div>'+
+  '<div class="sub">用時 '+fmt(z.used)+(z.timeout?'（時間到，自動交卷）':'')+'</div>'+
+  '<div class="sub">簡章：筆試占檢定總成績 20 分（1 題 1 分）；總成績 80 分（含）以上即通過檢定。</div></div>';
+ h+=chips('qfilter',[['all','全部 '+n+' 題'],['bad','只看答錯／未作答 '+(n-ok)+' 題']],z.filter);
+ z.items.forEach(function(x,i){
+  var good=x.ans===x.a;if(z.filter==='bad'&&good)return;
+  h+='<div class="qcard '+(good?'ok':'bad')+'"><div class="qn">第 '+(i+1)+' 題・'+esc(x.t)+(x.ans?'':'・未作答')+'</div><div class="qt">'+qph(x.q)+'</div>'+
+   '<div class="qres"><span>正確答案</span><b>'+x.a+'</b></div>';
+  if(x.x)h+='<div class="qref">'+(/^https?:\/\//.test(x.x)?'參考資料：<a href="'+esc(x.x)+'" target="_blank" rel="noopener">'+esc(x.x)+'</a>':'說明：'+esc(x.x))+'</div>';
+  h+='</div>';
+ });
+ h+='<div class="stack" style="margin-top:14px"><button class="btn big" data-act="qagain">再抽 '+n+' 題重練</button><button class="btn sec" data-act="qsel">回筆試選單</button></div>';
+ $('#main').innerHTML=h;
+}
 function session(kind){
  state.pinned=false;state.view=kind;state.tab=0;
  state.cards=kind==='ios'?[newCard('iphone'),newCard('ipad')]:[newCard('mac')];
@@ -1279,6 +1395,8 @@ function render(){
  if(state.view==='mode'){modeScreen();return}
  if(state.view==='pick'){pickScreen();return}
  if(state.view==='fn'){fnScreen();return}
+ if(state.view==='qsel'){qselScreen();return}
+ if(state.view==='quiz'){quizScreen();return}
  var h='<div class="top"><button class="btn sec back" data-act="home">← 首頁</button><h2>'+(state.view==='ios'?'iOS Expert':'Mac Specialist')+'</h2></div>';
  if(state.cards.length>1)h+='<div class="tabs">'+['iPhone','iPad'].map(function(t,i){return '<button data-act="tab" data-v="'+i+'" class="'+(state.tab===i?'on':'')+'">'+t+'</button>'}).join('')+'</div>';
  h+=cardHtml(state.cards[state.tab]);
@@ -1291,7 +1409,19 @@ document.addEventListener('click',function(e){
  var a=b.getAttribute('data-act'),v=b.getAttribute('data-v');var c=state.cards[state.tab];var keepY=window.scrollY;
  if(a==='start'){state.kind=v;state.view='mode';state.cards=[];render();return}
  if(a==='auto'){session(state.kind);window.scrollTo(0,0);ensureTick();return}
- if(a==='mode'){state.view='mode';state.cards=[];render();return}
+ if(a==='mode'){quizStop();state.view='mode';state.cards=[];render();return}
+ if(a==='qsel'){quizStop();state.view='qsel';state.cards=[];render();return}
+ if(a==='quiz'){quizStart(v);return}
+ if(a==='qagain'){quizStart(state.quiz.kind);return}
+ if(a==='qans'){var z=state.quiz;if(!z||z.done)return;var pr=v.split('|'),qi=+pr[0];z.items[qi].ans=pr[1];z.arm=false;
+  var card=document.querySelector('.qcard[data-i="'+qi+'"]');card.querySelectorAll('.qa button').forEach(function(bt){bt.className=bt.getAttribute('data-v')===v?'on':''});
+  document.getElementById('qc').textContent='已作答 '+quizAnswered(z)+' / '+z.items.length;document.getElementById('qsub').textContent='';return}
+ if(a==='qsubmit'){var z=state.quiz;if(!z||z.done)return;var left=z.items.length-quizAnswered(z);
+  if(left>0&&!z.arm){z.arm=true;document.getElementById('qsub').textContent='還有 '+left+' 題未作答，再按一次「交卷」就會結算（未作答以答錯計）。';return}
+  quizSubmit(false);return}
+ if(a==='qleave'){var z=state.quiz;if(z&&!z.done&&!z.leave){z.leave=true;document.getElementById('qsub').textContent='要離開嗎？作答會清除。再按一次「離開」確認。';b.textContent='再按一次離開';return}
+  quizStop();state.view='qsel';state.cards=[];render();return}
+ if(a==='qfilter'){state.quiz.filter=v;render();window.scrollTo(0,keepY);return}
  if(a==='pick'){state.pk=pkInit(state.kind==='ios'?'iphone':'mac');state.view='pick';render();window.scrollTo(0,0);return}
  if(a==='pkshow'){state.pk=pkInit(v);render();return}
  if(a==='pkmodel'){state.pk.model=v;render();window.scrollTo(0,keepY);return}
@@ -1304,7 +1434,7 @@ document.addEventListener('click',function(e){
  if(a==='fqclr'){state.fq.fid=null;render();window.scrollTo(0,0);return}
  if(a==='fqmodel'){state.fq.model=v;render();window.scrollTo(0,keepY);return}
  if(a==='fqgo'){var q=state.fq,r=fnResults(q.show,q.fid)[+v];startCard(q.show,q.show==='mac'?r.model:q.model,r.topic,r.i);return}
- if(a==='home'){state.view='home';state.cards=[];render();return}
+ if(a==='home'){quizStop();state.view='home';state.cards=[];render();return}
  if(a==='tab'){state.tab=+v;render();window.scrollTo(0,0);return}
  if(a==='need'){c.need=true}
  else if(a==='rec'){c.rec=true}
