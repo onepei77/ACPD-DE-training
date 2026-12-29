@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>檢定計時器</title>
+<meta name="claude:search" content="A cyberpunk full-screen countdown timer for exams, with huge glowing neon cyan minutes and seconds on a dark grid. Pick 1, 3, 4 or 5 minutes, then start, pause, reset or go full screen; the digits turn neon yellow near the end and the screen flashes magenta with a sound when time is up. A neon stopwatch for classrooms and demos, with keyboard shortcuts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07040f;--cyan:#00f0ff;--pink:#ff2a6d;--yellow:#f9f002;--dim:#7d7aa8;--line:#00f0ff2e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--cyan);font:17px/1.4 Rajdhani,"PingFang TC","Noto Sans TC",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;--c:var(--cyan);
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),radial-gradient(ellipse at 50% 120%,#ff2a6d33,transparent 60%);background-size:48px 48px,48px 48px,100% 100%}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;justify-content:center;padding:24px 32px 0;transition:opacity .4s}
+h1{margin:0;font:700 18px/1 Orbitron,sans-serif;letter-spacing:.2em;color:var(--pink);text-shadow:0 0 12px #ff2a6d99}
+</style>
+<header><h1>檢定計時器</h1></header>
+
+<style>
+main{display:grid;place-items:center;align-content:center;gap:3vh;padding:0 32px;text-align:center}
+#state{font:600 clamp(18px,2.2vw,28px)/1 Rajdhani,sans-serif;letter-spacing:.3em;color:var(--dim);height:1.1em}
+#time{font:700 min(24vw,52vh)/1 Orbitron,sans-serif;font-variant-numeric:tabular-nums;color:var(--c);text-shadow:0 0 6px var(--c),0 0 28px var(--c),0 0 70px color-mix(in srgb,var(--c) 50%,transparent);white-space:nowrap;cursor:pointer;user-select:none;transition:color .3s}
+.bar{width:min(100%,1000px);height:6px;background:#ffffff12;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.bar i{display:block;height:100%;width:0;background:var(--c);box-shadow:0 0 12px var(--c);transition:width .25s linear}
+body.warn{--c:var(--yellow)}
+body.warn #state{color:var(--yellow)}
+body.over{--c:var(--pink)}
+body.over #state{color:var(--pink)}
+body.over.flash{background-color:#3a0718}
+</style>
+<main>
+  <div id="state">READY</div>
+  <div id="time" title="點一下開始或暫停">05:00</div>
+  <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+</main>
+
+<style>
+footer{display:grid;gap:18px;padding:0 32px 24px;justify-items:center;transition:opacity .4s}
+body.idle footer,body.idle header{opacity:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.b{border:1px solid var(--cyan);background:#00f0ff0d;color:var(--cyan);min-height:48px;min-width:120px;padding:0 22px;cursor:pointer;font-weight:700;font-size:18px;letter-spacing:.1em;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.b:hover{background:#00f0ff26;box-shadow:inset 0 0 16px #00f0ff55}
+.go{background:var(--cyan);color:var(--bg)}
+.go:hover{background:#7ff8ff}
+.chip{border:1px solid #ff2a6d88;background:none;color:var(--pink);min-height:44px;min-width:76px;cursor:pointer;font-weight:700;font-size:17px}
+.chip:hover,.chip[aria-pressed=true]{background:var(--pink);color:var(--bg);box-shadow:0 0 14px #ff2a6d99}
+.opts{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:center;color:var(--dim);font-size:16px}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px}
+.opts select{background:#0e0a1c;border:1px solid var(--line);color:var(--cyan);padding:6px 10px;font-size:16px}
+.opts input{width:18px;height:18px;accent-color:var(--pink)}
+.keys{font-size:13px;color:#5f5c86;letter-spacing:.05em}
+kbd{font:inherit;padding:0 5px;border:1px solid #5f5c8666}
+@media (max-width:640px){header,footer{padding-inline:16px}.b{min-width:96px}}
+</style>
+<footer>
+  <div class="row">
+    <button class="b go" id="go">開始</button>
+    <button class="b" id="reset">重設</button>
+    <button class="b" id="full">全螢幕</button>
+  </div>
+  <div class="row" id="presets"></div>
+  <div class="opts">
+    <label>變色提醒 <select id="warnAt"><option value="0">不提醒</option><option value="30">最後 30 秒</option><option value="60" selected>最後 1 分鐘</option></select></label>
+    <label><input type="checkbox" id="sound" checked> 時間到響鈴</label>
+  </div>
+  <div class="keys"><kbd>空白鍵</kbd> 開始／暫停　<kbd>R</kbd> 重設　<kbd>F</kbd> 全螢幕</div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const PRESETS = [1, 3, 4, 5];
+$('presets').innerHTML = PRESETS.map(m => `<button class="chip" data-m="${m}" aria-pressed="false">${m} 分</button>`).join('');
+
+let st = { total: 300, elapsed: 0, startAt: 0, running: false, warnAt: 60, sound: true };
+try { const s = JSON.parse(localStorage.getItem('examTimer2') || '{}'); Object.assign(st, s, { running: false, startAt: 0 }); } catch {}
+if (![0, 30, 60].includes(st.warnAt)) st.warnAt = 60;
+const save = () => { try { localStorage.setItem('examTimer2', JSON.stringify({ total: st.total, elapsed: st.elapsed, warnAt: st.warnAt, sound: st.sound })); } catch {} };
+
+let audio, rang = false, lastFlash = 0;
+const ctx = () => { try { audio ??= new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === 'suspended') audio.resume(); } catch {} };
+const beep = () => {
+  if (!st.sound || !audio) return;
+  try {
+    const t = audio.currentTime;
+    [0, .3, .6, 1.2, 1.5, 1.8].forEach(d => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = 'square'; o.frequency.value = 1046; o.connect(g); g.connect(audio.destination);
+      g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.18, t + d + .02); g.gain.linearRampToValueAtTime(0, t + d + .2);
+      o.start(t + d); o.stop(t + d + .25);
+    });
+  } catch {}
+};
+
+const elapsed = () => st.elapsed + (st.running ? (Date.now() - st.startAt) / 1000 : 0);
+const fmt = s => { s = Math.floor(s); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+
+function draw() {
+  const e = elapsed(), left = st.total - e, over = left <= 0;
+  const shown = over ? -left : Math.ceil(left - 1e-6);
+  $('time').textContent = (over ? '+' : '') + fmt(shown);
+  const warn = !over && st.warnAt > 0 && left <= st.warnAt && e > 0;
+  document.body.classList.toggle('warn', warn);
+  document.body.classList.toggle('over', over);
+  if (over && st.running && Date.now() - lastFlash > 500) { lastFlash = Date.now(); document.body.classList.toggle('flash'); }
+  if (!over) document.body.classList.remove('flash');
+  if (over && !rang) { rang = true; beep(); }
+  if (!over) rang = false;
+  $('fill').style.width = Math.min(100, e / st.total * 100) + '%';
+  $('state').textContent = over ? '時間到・超時' : st.running ? (warn ? '即將結束' : '計時中') : e > 0 ? '已暫停' : '準備開始';
+  $('go').textContent = st.running ? '暫停' : e > 0 ? '繼續' : '開始';
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', +c.dataset.m * 60 === st.total));
+  document.title = (st.running ? fmt(shown) + '・' : '') + '檢定計時器';
+}
+const toggle = () => {
+  if (st.running) { st.elapsed = elapsed(); st.running = false; }
+  else { ctx(); st.startAt = Date.now(); st.running = true; }
+  save(); draw(); wake();
+};
+const reset = () => { st.running = false; st.elapsed = 0; rang = false; save(); draw(); wake(); };
+
+$('go').onclick = toggle; $('time').onclick = toggle; $('reset').onclick = reset;
+$('presets').onclick = e => { const m = e.target.closest('.chip')?.dataset.m; if (m) { st.total = m * 60; reset(); } };
+$('warnAt').value = st.warnAt; $('sound').checked = st.sound;
+$('warnAt').onchange = () => { st.warnAt = +$('warnAt').value; save(); draw(); };
+$('sound').onchange = () => { st.sound = $('sound').checked; if (st.sound) ctx(); save(); };
+$('full').onclick = async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); } catch {} };
+document.addEventListener('fullscreenchange', () => $('full').textContent = document.fullscreenElement ? '離開全螢幕' : '全螢幕');
+
+addEventListener('keydown', e => {
+  if (e.target.matches('input,select')) return;
+  if (e.code === 'Space') { e.preventDefault(); toggle(); }
+  else if (e.key === 'r' || e.key === 'R') reset();
+  else if (e.key === 'f' || e.key === 'F') $('full').click();
+});
+
+let idleT;
+function wake() { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => st.running && document.body.classList.add('idle'), 3000); }
+['mousemove', 'pointerdown'].forEach(x => addEventListener(x, wake));
+
+const h = window.claude?.hot;
+h?.snapshot?.(() => ({ ...st, elapsed: elapsed(), startAt: 0, running: false }));
+const boot = d => { if (d && d.total) Object.assign(st, d); draw(); setInterval(draw, 100); };
+h?.ready ? h.ready(boot) : boot(h?.data);
+}
+</script>
+</body>
+</html>
