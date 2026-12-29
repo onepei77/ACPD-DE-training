@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>檢定計時器</title>
-<meta name="claude:search" content="A cyberpunk full-screen countdown timer for exams, with huge glowing neon cyan minutes and seconds on a dark grid. Pick 1, 3, 4 or 5 minutes, then start, pause, reset or go full screen; the digits turn neon yellow near the end and the screen flashes magenta with a sound when time is up. A neon stopwatch for classrooms and demos, with keyboard shortcuts.">
+<meta name="claude:search" content="A cyberpunk full-screen countdown timer for exams, with huge glowing neon cyan minutes and seconds on a dark grid. Pick 1, 3, 4, 5 or 15 minutes, or swipe the digits up or down to set any time, then start, pause, reset or go full screen; the digits turn neon yellow near the end and the screen flashes magenta with a sound when time is up. A neon stopwatch for classrooms and demos, with keyboard shortcuts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +31,11 @@ main{display:grid;place-items:center;align-content:center;gap:3vh;padding:0 32px
 #time{font:700 min(24vw,52vh)/1 Orbitron,sans-serif;font-variant-numeric:tabular-nums;color:var(--c);text-shadow:0 0 6px var(--c),0 0 28px var(--c),0 0 70px color-mix(in srgb,var(--c) 50%,transparent);white-space:nowrap;cursor:pointer;user-select:none;transition:color .3s}
 .bar{width:min(100%,1000px);height:6px;background:#ffffff12;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
 .bar i{display:block;height:100%;width:0;background:var(--c);box-shadow:0 0 12px var(--c);transition:width .25s linear}
+#time{touch-action:none}
+#time .unit{display:inline-block;border-radius:12px;transition:background .2s}
+body:not(.running) #time .unit:hover{background:#00f0ff14}
+#hint{font-size:13px;color:#5f5c86;height:1.2em}
+body.running #hint{visibility:hidden}
 body.warn{--c:var(--yellow)}
 body.warn #state{color:var(--yellow)}
 body.over{--c:var(--pink)}
@@ -39,8 +44,9 @@ body.over.flash{background-color:#3a0718}
 </style>
 <main>
   <div id="state">READY</div>
-  <div id="time" title="點一下開始或暫停">05:00</div>
+  <div id="time" title="點一下開始或暫停；上下滑動分鐘或秒數可調整時間"><span id="sign"></span><span id="mm" class="unit">05</span>:<span id="ss" class="unit">00</span></div>
   <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+  <div id="hint">在分鐘或秒數上，上下滑動或捲動滑鼠滾輪來調整時間</div>
 </main>
 
 <style>
@@ -69,7 +75,7 @@ kbd{font:inherit;padding:0 5px;border:1px solid #5f5c8666}
   </div>
   <div class="row" id="presets"></div>
   <div class="opts">
-    <label>變色提醒 <select id="warnAt"><option value="0">不提醒</option><option value="30">最後 30 秒</option><option value="60" selected>最後 1 分鐘</option></select></label>
+    <label>變色提醒 <select id="warnAt"><option value="0">不提醒</option><option value="30">最後 30 秒</option><option value="60" selected>最後 1 分鐘</option><option value="120">最後 2 分鐘</option></select></label>
     <label><input type="checkbox" id="sound" checked> 時間到響鈴</label>
   </div>
   <div class="keys"><kbd>空白鍵</kbd> 開始／暫停　<kbd>R</kbd> 重設　<kbd>F</kbd> 全螢幕</div>
@@ -78,12 +84,12 @@ kbd{font:inherit;padding:0 5px;border:1px solid #5f5c8666}
 <script>
 {
 const $ = id => document.getElementById(id);
-const PRESETS = [1, 3, 4, 5];
+const PRESETS = [1, 3, 4, 5, 15];
 $('presets').innerHTML = PRESETS.map(m => `<button class="chip" data-m="${m}" aria-pressed="false">${m} 分</button>`).join('');
 
 let st = { total: 300, elapsed: 0, startAt: 0, running: false, warnAt: 60, sound: true };
 try { const s = JSON.parse(localStorage.getItem('examTimer2') || '{}'); Object.assign(st, s, { running: false, startAt: 0 }); } catch {}
-if (![0, 30, 60].includes(st.warnAt)) st.warnAt = 60;
+if (![0, 30, 60, 120].includes(st.warnAt)) st.warnAt = 60;
 const save = () => { try { localStorage.setItem('examTimer2', JSON.stringify({ total: st.total, elapsed: st.elapsed, warnAt: st.warnAt, sound: st.sound })); } catch {} };
 
 let audio, rang = false, lastFlash = 0;
@@ -107,7 +113,9 @@ const fmt = s => { s = Math.floor(s); return String(Math.floor(s / 60)).padStart
 function draw() {
   const e = elapsed(), left = st.total - e, over = left <= 0;
   const shown = over ? -left : Math.ceil(left - 1e-6);
-  $('time').textContent = (over ? '+' : '') + fmt(shown);
+  const [m, sec] = fmt(shown).split(':');
+  $('sign').textContent = over ? '+' : ''; $('mm').textContent = m; $('ss').textContent = sec;
+  document.body.classList.toggle('running', st.running);
   const warn = !over && st.warnAt > 0 && left <= st.warnAt && e > 0;
   document.body.classList.toggle('warn', warn);
   document.body.classList.toggle('over', over);
@@ -128,7 +136,25 @@ const toggle = () => {
 };
 const reset = () => { st.running = false; st.elapsed = 0; rang = false; save(); draw(); wake(); };
 
-$('go').onclick = toggle; $('time').onclick = toggle; $('reset').onclick = reset;
+$('go').onclick = toggle; $('reset').onclick = reset;
+
+// Adjust the time by swiping or scrolling over the minutes or the seconds. Only while the timer is not running.
+const MAX = 99 * 60 + 59;
+const nudge = (unit, steps) => {
+  if (st.running || !steps) return;
+  st.total = Math.min(MAX, Math.max(1, st.total + steps * (unit === 'mm' ? 60 : 1)));
+  st.elapsed = 0; rang = false; save(); draw();
+};
+for (const id of ['mm', 'ss']) {
+  let acc = 0;
+  $(id).addEventListener('wheel', e => { if (st.running) return; e.preventDefault(); acc += e.deltaY; const n = Math.trunc(acc / 40); if (n) { acc -= n * 40; nudge(id, -n); } }, { passive: false });
+}
+let drag = null, moved = false;
+$('time').addEventListener('pointerdown', e => { moved = false; const u = e.target.closest('.unit'); drag = u && !st.running ? { unit: u.id, y: e.clientY } : null; if (drag) $('time').setPointerCapture(e.pointerId); });
+$('time').addEventListener('pointermove', e => { if (!drag) return; const n = Math.trunc((drag.y - e.clientY) / 24); if (n) { moved = true; drag.y -= n * 24; nudge(drag.unit, n); } });
+$('time').addEventListener('pointerup', () => { drag = null; });
+$('time').addEventListener('pointercancel', () => { drag = null; });
+$('time').addEventListener('click', () => { if (!moved) toggle(); moved = false; });
 $('presets').onclick = e => { const m = e.target.closest('.chip')?.dataset.m; if (m) { st.total = m * 60; reset(); } };
 $('warnAt').value = st.warnAt; $('sound').checked = st.sound;
 $('warnAt').onchange = () => { st.warnAt = +$('warnAt').value; save(); draw(); };
